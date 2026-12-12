@@ -854,6 +854,14 @@ extension SourceManager {
 
 // MARK: - Source List Management
 extension SourceManager {
+    nonisolated static func parseSourceListURL(from rawString: String) -> URL? {
+        let trimmed = rawString.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            return nil
+        }
+        return URL(string: trimmed)
+    }
+
     func addSourceList(url: URL, allowUnavailable: Bool = false) async -> Bool {
         guard !sourceListURLs.contains(url) else {
             return false

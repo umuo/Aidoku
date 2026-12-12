@@ -498,7 +498,7 @@ extension AppDelegate {
                 let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
                 if
                     let listUrlString = components?.queryItems?.first(where: { $0.name == "url" })?.value,
-                    let listUrl = URL(string: listUrlString)
+                    let listUrl = SourceManager.parseSourceListURL(from: listUrlString)
                 {
                     Task {
                         let sourceListURLs = await SourceManager.shared.getSourceListURLs()

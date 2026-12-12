@@ -144,8 +144,11 @@ struct SourceListsView: View {
     }
 
     func addSourceList(url: String) {
-        guard !url.isEmpty else { return }
-        guard let url = URL(string: url) else {
+        let trimmedUrl = url.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedUrl.isEmpty else {
+            return
+        }
+        guard let url = SourceManager.parseSourceListURL(from: trimmedUrl) else {
             showAddListFailAlert = true
             return
         }

@@ -303,7 +303,9 @@ extension BackupManager {
             guard let sourceLists = backup.sourceLists else { return }
             await SourceManager.shared.clearSourceLists()
             for sourceList in sourceLists {
-                guard let sourceListURL = URL(string: sourceList) else { continue }
+                guard let sourceListURL = SourceManager.parseSourceListURL(from: sourceList) else {
+                    continue
+                }
                 _ = await SourceManager.shared.addSourceList(url: sourceListURL, allowUnavailable: true)
             }
         }
